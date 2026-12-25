@@ -1,0 +1,256 @@
+{
+  "provider": "Google Gemini API (generativelanguage.googleapis.com)",
+  "mode": "dry_run",
+  "window_mode": "validation",
+  "windows": {
+    "evolution_start": "2025-09-01",
+    "evolution_end": "2026-03-31",
+    "validation_start": "2026-04-01",
+    "validation_end": "2026-07-31",
+    "held_out_start": "2026-08-01",
+    "held_out_end": "2026-11-30"
+  },
+  "rsi_memory_distilled": {
+    "source_window": "evolution",
+    "sector_accuracy": {
+      "医药": 0.3,
+      "新能源": 0.3333,
+      "消费": 0.3214,
+      "科技": 0.3406
+    },
+    "sector_risk_scale": {
+      "医药": 0.65,
+      "新能源": 0.65,
+      "消费": 0.65,
+      "科技": 0.65
+    },
+    "vol_regime_threshold": 0.018929,
+    "regime_risk_scale": {
+      "low_vol_trend": 1.0,
+      "high_vol_chop": 0.55
+    },
+    "regime_momentum_scale": {
+      "low_vol_trend": 1.0,
+      "high_vol_chop": 0.45
+    },
+    "lessons": [
+      "Prioritize verified quarterly fundamentals (revenue_yoy, net_profit_yoy, roe) over noisy short-term spikes.",
+      "Evolution sector risk damping: {'医药': 0.65, '新能源': 0.65, '消费': 0.65, '科技': 0.65}.",
+      "Regime attribution (evolution, vol_th=0.0189): low_vol_trend(n=299, acc=30.10%, mom_corr=-0.00017) vs high_vol_chop(n=257, acc=35.02%, loss_rate=50.57%) -> risk_scale={'low_vol_trend': 1.0, 'high_vol_chop': 0.55}, mom_scale={'low_vol_trend': 1.0, 'high_vol_chop': 0.45}."
+    ]
+  },
+  "configs": {
+    "gemini-2.5-flash-base": {
+      "config": {
+        "config_id": "gemini-2.5-flash-base",
+        "model": "gemini-2.5-flash",
+        "enable_single_reflection": false,
+        "use_rsi_memory": false,
+        "rsi_round": 0,
+        "description": "Pure Google Gemini 2.5 Flash single-pass PIT decision baseline."
+      },
+      "mode": "dry_run",
+      "num_dates": 17,
+      "num_tickers": 20,
+      "metrics": {
+        "run_id": "gemini-bench-gemini-2.5-flash-base-validation",
+        "model_version": "gemini-2.5-flash-base",
+        "rsi_round": 0,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4853,
+        "ic_pearson": 0.0815,
+        "rank_ic_spearman": 0.1112,
+        "annualized_sharpe": 1.7429,
+        "max_drawdown": 0.021,
+        "total_net_return": 0.0539,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 373214,
+        "avg_latency_ms": 1.24
+      },
+      "token_usage": {
+        "prompt_tokens": 303569,
+        "completion_tokens": 69645,
+        "total_tokens": 373214,
+        "avg_tokens_per_decision": 1097.69
+      },
+      "latency": {
+        "total_latency_ms": 423.06,
+        "avg_latency_ms": 1.24,
+        "p95_latency_ms": 2.17
+      },
+      "cost_breakdown": {
+        "model": "gemini-2.5-flash",
+        "estimated_cost_usd": 0.08732235,
+        "cost_per_1k_decisions_usd": 0.25683,
+        "sharpe_per_10k_tokens": 0.0467
+      },
+      "evidence_audit": {
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0
+      }
+    },
+    "gemini-2.5-flash-single-reflection": {
+      "config": {
+        "config_id": "gemini-2.5-flash-single-reflection",
+        "model": "gemini-2.5-flash",
+        "enable_single_reflection": true,
+        "use_rsi_memory": false,
+        "rsi_round": 0,
+        "description": "Pure Google Gemini 2.5 Flash with 2-step intra-turn reflection (no cross-period memory)."
+      },
+      "mode": "dry_run",
+      "num_dates": 17,
+      "num_tickers": 20,
+      "metrics": {
+        "run_id": "gemini-bench-gemini-2.5-flash-single-reflection-validation",
+        "model_version": "gemini-2.5-flash-single-reflection",
+        "rsi_round": 0,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4676,
+        "ic_pearson": 0.1137,
+        "rank_ic_spearman": 0.1332,
+        "annualized_sharpe": 2.5656,
+        "max_drawdown": 0.0195,
+        "total_net_return": 0.0745,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 806771,
+        "avg_latency_ms": 1.2
+      },
+      "token_usage": {
+        "prompt_tokens": 665355,
+        "completion_tokens": 141416,
+        "total_tokens": 806771,
+        "avg_tokens_per_decision": 2372.86
+      },
+      "latency": {
+        "total_latency_ms": 409.4,
+        "avg_latency_ms": 1.2,
+        "p95_latency_ms": 1.62
+      },
+      "cost_breakdown": {
+        "model": "gemini-2.5-flash",
+        "estimated_cost_usd": 0.18465285,
+        "cost_per_1k_decisions_usd": 0.543097,
+        "sharpe_per_10k_tokens": 0.0318
+      },
+      "evidence_audit": {
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0
+      }
+    },
+    "gemini-2.5-flash-rsi-memory": {
+      "config": {
+        "config_id": "gemini-2.5-flash-rsi-memory",
+        "model": "gemini-2.5-flash",
+        "enable_single_reflection": false,
+        "use_rsi_memory": true,
+        "rsi_round": 3,
+        "description": "Pure Google Gemini 2.5 Flash augmented with evolution-distilled sector & volatility-regime RSI memory."
+      },
+      "mode": "dry_run",
+      "num_dates": 17,
+      "num_tickers": 20,
+      "metrics": {
+        "run_id": "gemini-bench-gemini-2.5-flash-rsi-memory-validation",
+        "model_version": "gemini-2.5-flash-rsi-memory",
+        "rsi_round": 3,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4324,
+        "ic_pearson": 0.091,
+        "rank_ic_spearman": 0.1075,
+        "annualized_sharpe": 2.8286,
+        "max_drawdown": 0.007,
+        "total_net_return": 0.0248,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 427090,
+        "avg_latency_ms": 1.17
+      },
+      "token_usage": {
+        "prompt_tokens": 350409,
+        "completion_tokens": 76681,
+        "total_tokens": 427090,
+        "avg_tokens_per_decision": 1256.15
+      },
+      "latency": {
+        "total_latency_ms": 397.28,
+        "avg_latency_ms": 1.17,
+        "p95_latency_ms": 1.6
+      },
+      "cost_breakdown": {
+        "model": "gemini-2.5-flash",
+        "estimated_cost_usd": 0.09856995,
+        "cost_per_1k_decisions_usd": 0.289912,
+        "sharpe_per_10k_tokens": 0.0662
+      },
+      "evidence_audit": {
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0
+      }
+    }
+  },
+  "cost_vs_performance": [
+    {
+      "config_id": "gemini-2.5-flash-base",
+      "direction_accuracy": 0.4853,
+      "rank_ic_spearman": 0.1112,
+      "annualized_sharpe": 1.7429,
+      "max_drawdown": 0.021,
+      "avg_process_score": 1.0,
+      "leakage_violations": 0,
+      "total_tokens": 373214,
+      "token_ratio_vs_base": 1.0,
+      "estimated_cost_usd": 0.08732235,
+      "cost_ratio_vs_base": 1.0,
+      "delta_sharpe_vs_base": 0.0,
+      "delta_max_dd_vs_base": 0.0,
+      "avg_latency_ms": 1.24,
+      "sharpe_per_10k_tokens": 0.0467
+    },
+    {
+      "config_id": "gemini-2.5-flash-single-reflection",
+      "direction_accuracy": 0.4676,
+      "rank_ic_spearman": 0.1332,
+      "annualized_sharpe": 2.5656,
+      "max_drawdown": 0.0195,
+      "avg_process_score": 1.0,
+      "leakage_violations": 0,
+      "total_tokens": 806771,
+      "token_ratio_vs_base": 2.162,
+      "estimated_cost_usd": 0.18465285,
+      "cost_ratio_vs_base": 2.115,
+      "delta_sharpe_vs_base": 0.8227,
+      "delta_max_dd_vs_base": -0.0015,
+      "avg_latency_ms": 1.2,
+      "sharpe_per_10k_tokens": 0.0318
+    },
+    {
+      "config_id": "gemini-2.5-flash-rsi-memory",
+      "direction_accuracy": 0.4324,
+      "rank_ic_spearman": 0.1075,
+      "annualized_sharpe": 2.8286,
+      "max_drawdown": 0.007,
+      "avg_process_score": 1.0,
+      "leakage_violations": 0,
+      "total_tokens": 427090,
+      "token_ratio_vs_base": 1.144,
+      "estimated_cost_usd": 0.09856995,
+      "cost_ratio_vs_base": 1.129,
+      "delta_sharpe_vs_base": 1.0857,
+      "delta_max_dd_vs_base": -0.014,
+      "avg_latency_ms": 1.17,
+      "sharpe_per_10k_tokens": 0.0662
+    }
+  ]
+}

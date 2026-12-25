@@ -17,7 +17,12 @@ from fastapi.responses import HTMLResponse
 
 from pit_stock_agent.data_ingestion import REAL_UNIVERSE, REAL_WINDOWS, TICKER_META
 from pit_stock_agent.pit_sandbox import PITDataGate, PITStore
-from pit_stock_agent.rsi_engine import EpisodicMemory, RSISkillConfig, ResearchAgent
+from pit_stock_agent.rsi_engine import (
+    EpisodicMemory,
+    RSISkillConfig,
+    ResearchAgent,
+    compute_pit_market_regime,
+)
 
 
 DEFAULT_DB = Path(os.environ.get("PIT_DB_PATH", "data/pit_market.db"))
@@ -30,6 +35,15 @@ def _open_store() -> PITStore:
     if not DEFAULT_DB.exists():
         raise HTTPException(status_code=503, detail=f"PIT database not found at {DEFAULT_DB}")
     return PITStore(DEFAULT_DB)
+
+
+@app.get("/health")
+def health() -> Dict[str, Any]:
+    return {
+        "status": "ok",
+        "db_exists": DEFAULT_DB.exists(),
+        "report_exists": DEFAULT_REPORT.exists(),
+    }
 
 
 @app.get("/api/overview")
@@ -108,10 +122,18 @@ def get_pit_snapshot(
             as_of_time=as_of_time,
             window_bounds=REAL_WINDOWS,
             allow_held_out=True,
-            max_calls=20,
+            max_calls=45,
         )
+        market_regime = None
+        if memory.regime_risk_scale or memory.regime_momentum_scale:
+            market_regime = compute_pit_market_regime(
+                gate=decision_gate,
+                tickers=store.list_tickers(),
+                vol_threshold=memory.vol_regime_threshold or 0.020,
+                lookback=10,
+            )
         agent = ResearchAgent(skill=skill, memory=memory, model_tag="full_rsi_3rounds:frozen", rsi_round=3)
-        decision = agent.decide(decision_gate, ticker)
+        decision = agent.decide(decision_gate, ticker, market_regime=market_regime)
         realized_5d = store.get_forward_return(ticker, as_of_date, horizon_bars=5)
 
         # Evaluator-only ground truth: show what future items were PHYSICALLY BLOCKED by PITDataGate

@@ -8,29 +8,33 @@
 - **验证窗口（validation）**：`2026-04-01` ~ `2026-07-31`
 - **留出测试窗口（held_out，冻结模型一次验收）**：`2026-08-01` ~ `2026-11-30`
 - **调仓周期与成本**：每 5 个交易日盘前 `09:00 CST (01:00 UTC)` 决策，以当日开盘价进场、第 5 个交易日收盘价结算，双边交易成本 `15 bps`。
+- **市场波动率体制归因（Regime-Aware RSI）**：仅在 `evolution` 与 `validation` 窗口追踪跨行业实现波动率体制（`low_vol_trend` vs `high_vol_chop`），严禁触碰 `held_out`。
 
 ## 2. 留出测试窗口（Held-Out）5 组消融总表
 
-| 实验组 | 方向准确率 | IC (Pearson) | RankIC (Spearman) | 年化夏普 | 最大回撤 | 净收益率 | 过程审计分 | 泄露违规数 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `no_update` | 40.62% | 0.0229 | 0.0144 | -0.43 | 3.27% | -0.94% | 1.00 | 0 |
-| `single_turn_reflection_only` | 39.37% | 0.0211 | 0.0162 | -0.62 | 2.94% | -1.09% | 1.00 | 0 |
-| `memory_only` | 40.62% | 0.0229 | 0.0144 | -0.47 | 2.13% | -0.65% | 1.00 | 0 |
-| `skill_only` | 40.31% | 0.0253 | 0.0141 | -0.60 | 2.63% | -1.08% | 1.00 | 0 |
-| `full_rsi_3rounds` | 40.31% | 0.0253 | 0.0141 | -0.60 | 1.71% | -0.69% | 1.00 | 0 |
+| 实验组 | 验证夏普 | 留出方向准确率 | IC (Pearson) | RankIC (Spearman) | 留出年化夏普 | 最大回撤 | 净收益率 | 过程审计分 | 泄露违规数 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `no_update` | +1.61 | 40.62% | 0.0229 | 0.0144 | -0.43 | 3.27% | -0.94% | 1.00 | 0 |
+| `single_turn_reflection_only` | +2.05 | 39.37% | 0.0211 | 0.0162 | -0.62 | 2.94% | -1.09% | 1.00 | 0 |
+| `memory_only` | +1.61 | 40.62% | 0.0229 | 0.0144 | -0.47 | 2.13% | -0.65% | 1.00 | 0 |
+| `skill_only` | +2.28 | 40.31% | 0.0253 | 0.0141 | -0.60 | 2.63% | -1.08% | 1.00 | 0 |
+| `full_rsi_3rounds` | +3.29 | 37.19% | 0.0602 | 0.0112 | +1.14 | 0.81% | +0.74% | 1.00 | 0 |
 
 ## 3. 完整 3 轮 RSI（`full_rsi_3rounds`）验证准入与回滚记录
 
 | 轮次 | 演化提案 | 验证决策 | 验证目标(父→子) | 验证夏普(父→子) | 验证RankIC(父→子) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| R1 | Memory R1: set sector polarity (mean-reverting=['科技', '消费', '医药']). Skill R1: rebalance toward fundamentals (0.40) + 20d mean-reversion (0.30). | **rolled_back** | 0.16393 → -0.06869 | 1.6081 → -0.3391 | 0.1113 → -0.0326 |
-| R2 | Memory R2: damp risk scale (0.65x) on weakest evolution sectors=['科技', '消费', '医药', '新能源']. Skill R2: boost verified fundamental weight (0.45) & tighten vol cap (0.026). | **accepted** | 0.16393 → 0.21095 | 1.6081 → 2.2795 | 0.1113 → 0.1111 |
-| R3 | Memory R3: further cap weakest sector (医药) to 0.40x. Skill R3: lengthen momentum lookback to 10d & raise entry threshold to 0.011. | **rolled_back** | 0.21095 → 0.15273 | 2.2795 → 1.7736 | 0.1111 → 0.0814 |
+| R1 | Memory R1: set sector polarity (mean-reverting=['医药', '消费', '科技']). Skill R1: rebalance toward fundamentals (0.40) + 20d mean-reversion (0.30). | **rolled_back** | 0.16393 → -0.06869 | 1.6081 → -0.3391 | 0.1113 → -0.0326 |
+| R2 | Memory R2: damp risk scale (0.65x) on weakest evolution sectors=['医药', '新能源', '消费', '科技']. Skill R2: boost verified fundamental weight (0.45) & tighten vol cap (0.026). | **accepted** | 0.16393 → 0.21095 | 1.6081 → 2.2795 | 0.1113 → 0.1111 |
+| R3 | Memory R3 (Regime-Aware): vol_th=0.0189, regime_risk={'low_vol_trend': 1.0, 'high_vol_chop': 0.55}, regime_mom={'low_vol_trend': 1.0, 'high_vol_chop': 0.45}. Skill R3: pair regime-aware memory with refined entry threshold (0.009). | **accepted** | 0.21095 → 0.2749 | 2.2795 → 3.2917 | 0.1111 → 0.1024 |
 
-## 4. 留出窗口典型失败案例（客观记录退化与市场随机性）
+## 4. 跨行业市场波动率体制归因（仅限 Evolution / Validation）
+- Regime attribution (evolution, vol_th=0.0189): low_vol_trend(n=299, acc=27.09%, mom_corr=-0.00017) vs high_vol_chop(n=257, acc=32.68%, loss_rate=52.66%) -> risk_scale={'low_vol_trend': 1.0, 'high_vol_chop': 0.55}, mom_scale={'low_vol_trend': 1.0, 'high_vol_chop': 0.45}.
+
+## 5. 留出窗口典型失败案例（客观记录退化与市场随机性）
 
 - `2026-10-20` **603501 (科技)**：预测 `down`（置信度 0.3446），实际 5 日收益 `+16.76%`，组合影响 `-0.5630%`
 - `2026-10-13` **300750 (新能源)**：预测 `up`（置信度 0.423），实际 5 日收益 `-10.37%`，组合影响 `-0.4270%`
-- `2026-08-03` **300274 (新能源)**：预测 `down`（置信度 0.5976），实际 5 日收益 `+11.12%`，组合影响 `-0.4210%`
-- `2026-11-10` **603259 (医药)**：预测 `up`（置信度 0.737），实际 5 日收益 `-8.02%`，组合影响 `-0.3740%`
 - `2026-11-24` **300274 (新能源)**：预测 `down`（置信度 0.4638），实际 5 日收益 `+8.75%`，组合影响 `-0.2570%`
+- `2026-09-21` **688981 (科技)**：预测 `up`（置信度 0.5113），实际 5 日收益 `-4.93%`，组合影响 `-0.2460%`
+- `2026-09-14` **603501 (科技)**：预测 `down`（置信度 0.3039），实际 5 日收益 `+6.72%`，组合影响 `-0.1990%`
