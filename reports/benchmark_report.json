@@ -1,0 +1,2046 @@
+{
+  "windows": {
+    "evolution_start": "2025-09-01",
+    "evolution_end": "2026-03-31",
+    "validation_start": "2026-04-01",
+    "validation_end": "2026-07-31",
+    "held_out_start": "2026-08-01",
+    "held_out_end": "2026-11-30"
+  },
+  "universe_size": 20,
+  "arms": {
+    "no_update": {
+      "final_skill": {
+        "version_id": "skill-v0",
+        "momentum_lookback": 5,
+        "mean_reversion_lookback": 20,
+        "momentum_weight": 0.45,
+        "reversion_weight": 0.0,
+        "fundamental_weight": 0.35,
+        "notice_weight": 0.2,
+        "vol_cap_threshold": 0.035,
+        "min_signal_threshold": 0.008,
+        "max_single_weight": 0.15
+      },
+      "final_memory": {
+        "version_id": "mem-v0",
+        "sector_momentum_sign": {},
+        "sector_risk_scale": {},
+        "lessons": []
+      },
+      "rsi_rounds": [],
+      "validation": {
+        "run_id": "no_update-val",
+        "model_version": "no_update",
+        "rsi_round": 0,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4853,
+        "ic_pearson": 0.0816,
+        "rank_ic_spearman": 0.1113,
+        "annualized_sharpe": 1.6081,
+        "max_drawdown": 0.0226,
+        "total_net_return": 0.053,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 2.05
+      },
+      "held_out": {
+        "run_id": "no_update-heldout",
+        "model_version": "no_update:frozen",
+        "rsi_round": 0,
+        "window_mode": "held_out",
+        "num_decisions": 320,
+        "direction_accuracy": 0.4062,
+        "ic_pearson": 0.0229,
+        "rank_ic_spearman": 0.0144,
+        "annualized_sharpe": -0.4322,
+        "max_drawdown": 0.0327,
+        "total_net_return": -0.0094,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.28
+      },
+      "validation_curve": [
+        {
+          "date": "2026-04-01",
+          "period_net_return": 0.00557,
+          "equity": 1.00557,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "period_net_return": 0.00232,
+          "equity": 1.0079,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-16",
+          "period_net_return": 0.00351,
+          "equity": 1.01144,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-23",
+          "period_net_return": -0.0,
+          "equity": 1.01144,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-30",
+          "period_net_return": 0.00501,
+          "equity": 1.01651,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "period_net_return": -0.00095,
+          "equity": 1.01555,
+          "drawdown": 0.00095
+        },
+        {
+          "date": "2026-05-19",
+          "period_net_return": -0.00061,
+          "equity": 1.01492,
+          "drawdown": 0.00156
+        },
+        {
+          "date": "2026-05-26",
+          "period_net_return": -0.01776,
+          "equity": 0.9969,
+          "drawdown": 0.0193
+        },
+        {
+          "date": "2026-06-02",
+          "period_net_return": 0.0126,
+          "equity": 1.00945,
+          "drawdown": 0.00694
+        },
+        {
+          "date": "2026-06-09",
+          "period_net_return": -0.01394,
+          "equity": 0.99538,
+          "drawdown": 0.02079
+        },
+        {
+          "date": "2026-06-16",
+          "period_net_return": 0.00339,
+          "equity": 0.99875,
+          "drawdown": 0.01748
+        },
+        {
+          "date": "2026-06-24",
+          "period_net_return": 0.03418,
+          "equity": 1.03288,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-01",
+          "period_net_return": -0.02264,
+          "equity": 1.0095,
+          "drawdown": 0.02264
+        },
+        {
+          "date": "2026-07-08",
+          "period_net_return": 0.0173,
+          "equity": 1.02697,
+          "drawdown": 0.00572
+        },
+        {
+          "date": "2026-07-15",
+          "period_net_return": -0.00052,
+          "equity": 1.02643,
+          "drawdown": 0.00624
+        },
+        {
+          "date": "2026-07-22",
+          "period_net_return": 0.00406,
+          "equity": 1.0306,
+          "drawdown": 0.00221
+        },
+        {
+          "date": "2026-07-29",
+          "period_net_return": 0.02172,
+          "equity": 1.05298,
+          "drawdown": 0.0
+        }
+      ],
+      "held_out_curve": [
+        {
+          "date": "2026-08-03",
+          "period_net_return": -0.01796,
+          "equity": 0.98204,
+          "drawdown": 0.01796
+        },
+        {
+          "date": "2026-08-10",
+          "period_net_return": 0.00126,
+          "equity": 0.98327,
+          "drawdown": 0.01673
+        },
+        {
+          "date": "2026-08-17",
+          "period_net_return": 0.00094,
+          "equity": 0.9842,
+          "drawdown": 0.0158
+        },
+        {
+          "date": "2026-08-24",
+          "period_net_return": 0.00613,
+          "equity": 0.99024,
+          "drawdown": 0.00976
+        },
+        {
+          "date": "2026-08-31",
+          "period_net_return": 0.01054,
+          "equity": 1.00068,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-07",
+          "period_net_return": 0.00897,
+          "equity": 1.00965,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-14",
+          "period_net_return": -0.00544,
+          "equity": 1.00417,
+          "drawdown": 0.00544
+        },
+        {
+          "date": "2026-09-21",
+          "period_net_return": -0.0049,
+          "equity": 0.99925,
+          "drawdown": 0.0103
+        },
+        {
+          "date": "2026-09-29",
+          "period_net_return": -0.00173,
+          "equity": 0.99752,
+          "drawdown": 0.01202
+        },
+        {
+          "date": "2026-10-13",
+          "period_net_return": 0.00612,
+          "equity": 1.00362,
+          "drawdown": 0.00598
+        },
+        {
+          "date": "2026-10-20",
+          "period_net_return": 0.00301,
+          "equity": 1.00664,
+          "drawdown": 0.00298
+        },
+        {
+          "date": "2026-10-27",
+          "period_net_return": -0.00718,
+          "equity": 0.99941,
+          "drawdown": 0.01014
+        },
+        {
+          "date": "2026-11-03",
+          "period_net_return": -0.0026,
+          "equity": 0.99682,
+          "drawdown": 0.01271
+        },
+        {
+          "date": "2026-11-10",
+          "period_net_return": -0.0202,
+          "equity": 0.97668,
+          "drawdown": 0.03266
+        },
+        {
+          "date": "2026-11-17",
+          "period_net_return": 0.00571,
+          "equity": 0.98226,
+          "drawdown": 0.02713
+        },
+        {
+          "date": "2026-11-24",
+          "period_net_return": 0.00852,
+          "equity": 0.99063,
+          "drawdown": 0.01885
+        }
+      ],
+      "held_out_sector_accuracy": {
+        "科技": 0.25,
+        "消费": 0.4125,
+        "医药": 0.35,
+        "新能源": 0.375
+      },
+      "held_out_top_failures": [
+        {
+          "date": "2026-10-20",
+          "ticker": "603501",
+          "sector": "科技",
+          "predicted": "down",
+          "confidence": 0.4052,
+          "realized_5d_return": 0.1676,
+          "weighted_impact": -0.01019,
+          "reason_excerpt": "[科技/603501 @ 2026-10-20T01:00:00Z] 5d_mom=-0.0589 (sign=+1), rev20=+0.0721, fund_composite=-0.1298 (rev_yoy=+0.49%, np_yoy=-39.85%, roe=+3.73%), notice=+0.0150,"
+        },
+        {
+          "date": "2026-08-03",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.6866,
+          "realized_5d_return": 0.1112,
+          "weighted_impact": -0.00744,
+          "reason_excerpt": "[新能源/300274 @ 2026-08-03T01:00:00Z] 5d_mom=-0.0891 (sign=+1), rev20=+0.0778, fund_composite=-0.2130 (rev_yoy=-18.26%, np_yoy=-40.12%, roe=+4.81%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "603259",
+          "sector": "医药",
+          "predicted": "up",
+          "confidence": 0.7822,
+          "realized_5d_return": -0.0802,
+          "weighted_impact": -0.00612,
+          "reason_excerpt": "[医药/603259 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0840 (sign=+1), rev20=-0.0269, fund_composite=+0.4308 (rev_yoy=+38.59%, np_yoy=+60.64%, roe=+22.42%), notice=+0.000"
+        },
+        {
+          "date": "2026-10-13",
+          "ticker": "300750",
+          "sector": "新能源",
+          "predicted": "up",
+          "confidence": 0.3835,
+          "realized_5d_return": -0.1037,
+          "weighted_impact": -0.00596,
+          "reason_excerpt": "[新能源/300750 @ 2026-10-13T01:00:00Z] 5d_mom=+0.0219 (sign=+1), rev20=+0.0380, fund_composite=+0.4177 (rev_yoy=+54.80%, np_yoy=+41.98%, roe=+12.08%), notice=+0.00"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "688981",
+          "sector": "科技",
+          "predicted": "up",
+          "confidence": 0.817,
+          "realized_5d_return": -0.0377,
+          "weighted_impact": -0.00462,
+          "reason_excerpt": "[科技/688981 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0902 (sign=+1), rev20=-0.0542, fund_composite=+0.4230 (rev_yoy=+19.44%, np_yoy=+94.20%, roe=+2.90%), notice=+0.0000"
+        }
+      ],
+      "evolution_attribution_summary": null
+    },
+    "single_turn_reflection_only": {
+      "final_skill": {
+        "version_id": "skill-v0",
+        "momentum_lookback": 5,
+        "mean_reversion_lookback": 20,
+        "momentum_weight": 0.45,
+        "reversion_weight": 0.0,
+        "fundamental_weight": 0.35,
+        "notice_weight": 0.2,
+        "vol_cap_threshold": 0.035,
+        "min_signal_threshold": 0.008,
+        "max_single_weight": 0.15
+      },
+      "final_memory": {
+        "version_id": "mem-v0",
+        "sector_momentum_sign": {},
+        "sector_risk_scale": {},
+        "lessons": []
+      },
+      "rsi_rounds": [],
+      "validation": {
+        "run_id": "single_turn_reflection_only-val",
+        "model_version": "single_turn_reflection_only",
+        "rsi_round": 0,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4735,
+        "ic_pearson": 0.105,
+        "rank_ic_spearman": 0.1316,
+        "annualized_sharpe": 2.0455,
+        "max_drawdown": 0.0213,
+        "total_net_return": 0.0662,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.15
+      },
+      "held_out": {
+        "run_id": "single_turn_reflection_only-heldout",
+        "model_version": "single_turn_reflection_only:frozen",
+        "rsi_round": 0,
+        "window_mode": "held_out",
+        "num_decisions": 320,
+        "direction_accuracy": 0.3937,
+        "ic_pearson": 0.0211,
+        "rank_ic_spearman": 0.0162,
+        "annualized_sharpe": -0.6203,
+        "max_drawdown": 0.0294,
+        "total_net_return": -0.0109,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.19
+      },
+      "validation_curve": [
+        {
+          "date": "2026-04-01",
+          "period_net_return": 0.00452,
+          "equity": 1.00452,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "period_net_return": 0.00604,
+          "equity": 1.01059,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-16",
+          "period_net_return": 0.00244,
+          "equity": 1.01306,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-23",
+          "period_net_return": 0.00451,
+          "equity": 1.01762,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-30",
+          "period_net_return": 0.0051,
+          "equity": 1.02281,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "period_net_return": -0.00121,
+          "equity": 1.02157,
+          "drawdown": 0.00121
+        },
+        {
+          "date": "2026-05-19",
+          "period_net_return": -0.00343,
+          "equity": 1.01806,
+          "drawdown": 0.00464
+        },
+        {
+          "date": "2026-05-26",
+          "period_net_return": -0.01384,
+          "equity": 1.00397,
+          "drawdown": 0.01841
+        },
+        {
+          "date": "2026-06-02",
+          "period_net_return": 0.0132,
+          "equity": 1.01723,
+          "drawdown": 0.00546
+        },
+        {
+          "date": "2026-06-09",
+          "period_net_return": -0.0141,
+          "equity": 1.00288,
+          "drawdown": 0.01948
+        },
+        {
+          "date": "2026-06-16",
+          "period_net_return": 0.00382,
+          "equity": 1.00672,
+          "drawdown": 0.01573
+        },
+        {
+          "date": "2026-06-24",
+          "period_net_return": 0.03611,
+          "equity": 1.04307,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-01",
+          "period_net_return": -0.02125,
+          "equity": 1.0209,
+          "drawdown": 0.02125
+        },
+        {
+          "date": "2026-07-08",
+          "period_net_return": 0.01793,
+          "equity": 1.03921,
+          "drawdown": 0.0037
+        },
+        {
+          "date": "2026-07-15",
+          "period_net_return": 0.00438,
+          "equity": 1.04376,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-22",
+          "period_net_return": 0.00365,
+          "equity": 1.04757,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-29",
+          "period_net_return": 0.01778,
+          "equity": 1.0662,
+          "drawdown": 0.0
+        }
+      ],
+      "held_out_curve": [
+        {
+          "date": "2026-08-03",
+          "period_net_return": -0.01636,
+          "equity": 0.98364,
+          "drawdown": 0.01636
+        },
+        {
+          "date": "2026-08-10",
+          "period_net_return": 0.0003,
+          "equity": 0.98394,
+          "drawdown": 0.01606
+        },
+        {
+          "date": "2026-08-17",
+          "period_net_return": 0.00044,
+          "equity": 0.98437,
+          "drawdown": 0.01563
+        },
+        {
+          "date": "2026-08-24",
+          "period_net_return": 0.00616,
+          "equity": 0.99044,
+          "drawdown": 0.00956
+        },
+        {
+          "date": "2026-08-31",
+          "period_net_return": 0.00755,
+          "equity": 0.99792,
+          "drawdown": 0.00208
+        },
+        {
+          "date": "2026-09-07",
+          "period_net_return": 0.00795,
+          "equity": 1.00585,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-14",
+          "period_net_return": -0.00698,
+          "equity": 0.99884,
+          "drawdown": 0.00698
+        },
+        {
+          "date": "2026-09-21",
+          "period_net_return": -0.00382,
+          "equity": 0.99502,
+          "drawdown": 0.01077
+        },
+        {
+          "date": "2026-09-29",
+          "period_net_return": -0.00165,
+          "equity": 0.99338,
+          "drawdown": 0.0124
+        },
+        {
+          "date": "2026-10-13",
+          "period_net_return": 0.00495,
+          "equity": 0.9983,
+          "drawdown": 0.00751
+        },
+        {
+          "date": "2026-10-20",
+          "period_net_return": 0.0008,
+          "equity": 0.9991,
+          "drawdown": 0.00671
+        },
+        {
+          "date": "2026-10-27",
+          "period_net_return": -0.00618,
+          "equity": 0.99293,
+          "drawdown": 0.01285
+        },
+        {
+          "date": "2026-11-03",
+          "period_net_return": -0.00274,
+          "equity": 0.99021,
+          "drawdown": 0.01555
+        },
+        {
+          "date": "2026-11-10",
+          "period_net_return": -0.01411,
+          "equity": 0.97624,
+          "drawdown": 0.02944
+        },
+        {
+          "date": "2026-11-17",
+          "period_net_return": 0.00534,
+          "equity": 0.98145,
+          "drawdown": 0.02426
+        },
+        {
+          "date": "2026-11-24",
+          "period_net_return": 0.00784,
+          "equity": 0.98914,
+          "drawdown": 0.01662
+        }
+      ],
+      "held_out_sector_accuracy": {
+        "科技": 0.2375,
+        "消费": 0.4125,
+        "医药": 0.35,
+        "新能源": 0.325
+      },
+      "held_out_top_failures": [
+        {
+          "date": "2026-10-20",
+          "ticker": "603501",
+          "sector": "科技",
+          "predicted": "down",
+          "confidence": 0.4052,
+          "realized_5d_return": 0.1676,
+          "weighted_impact": -0.01019,
+          "reason_excerpt": "[科技/603501 @ 2026-10-20T01:00:00Z] 5d_mom=-0.0589 (sign=+1), rev20=+0.0721, fund_composite=-0.1298 (rev_yoy=+0.49%, np_yoy=-39.85%, roe=+3.73%), notice=+0.0150,"
+        },
+        {
+          "date": "2026-10-13",
+          "ticker": "300750",
+          "sector": "新能源",
+          "predicted": "up",
+          "confidence": 0.3835,
+          "realized_5d_return": -0.1037,
+          "weighted_impact": -0.00596,
+          "reason_excerpt": "[新能源/300750 @ 2026-10-13T01:00:00Z] 5d_mom=+0.0219 (sign=+1), rev20=+0.0380, fund_composite=+0.4177 (rev_yoy=+54.80%, np_yoy=+41.98%, roe=+12.08%), notice=+0.00"
+        },
+        {
+          "date": "2026-08-03",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.4806,
+          "realized_5d_return": 0.1112,
+          "weighted_impact": -0.00522,
+          "reason_excerpt": "[新能源/300274 @ 2026-08-03T01:00:00Z] 5d_mom=-0.0891 (sign=+1), rev20=+0.0778, fund_composite=-0.2130 (rev_yoy=-18.26%, np_yoy=-40.12%, roe=+4.81%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "688981",
+          "sector": "科技",
+          "predicted": "up",
+          "confidence": 0.817,
+          "realized_5d_return": -0.0377,
+          "weighted_impact": -0.00462,
+          "reason_excerpt": "[科技/688981 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0902 (sign=+1), rev20=-0.0542, fund_composite=+0.4230 (rev_yoy=+19.44%, np_yoy=+94.20%, roe=+2.90%), notice=+0.0000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "603259",
+          "sector": "医药",
+          "predicted": "up",
+          "confidence": 0.5475,
+          "realized_5d_return": -0.0802,
+          "weighted_impact": -0.00428,
+          "reason_excerpt": "[医药/603259 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0840 (sign=+1), rev20=-0.0269, fund_composite=+0.4308 (rev_yoy=+38.59%, np_yoy=+60.64%, roe=+22.42%), notice=+0.000"
+        }
+      ],
+      "evolution_attribution_summary": null
+    },
+    "memory_only": {
+      "final_skill": {
+        "version_id": "skill-v0",
+        "momentum_lookback": 5,
+        "mean_reversion_lookback": 20,
+        "momentum_weight": 0.45,
+        "reversion_weight": 0.0,
+        "fundamental_weight": 0.35,
+        "notice_weight": 0.2,
+        "vol_cap_threshold": 0.035,
+        "min_signal_threshold": 0.008,
+        "max_single_weight": 0.15
+      },
+      "final_memory": {
+        "version_id": "memory_only-mem-r2",
+        "sector_momentum_sign": {},
+        "sector_risk_scale": {
+          "科技": 0.65,
+          "消费": 0.65,
+          "医药": 0.65,
+          "新能源": 0.65
+        },
+        "lessons": [
+          "R2 sector risk scaling: damped=['科技', '消费', '医药', '新能源']"
+        ]
+      },
+      "rsi_rounds": [
+        {
+          "round": 1,
+          "proposal": "Memory R1: set sector polarity (mean-reverting=['科技', '消费', '医药']).",
+          "status": "rolled_back",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": 0.07776,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": 1.1323,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.0285,
+          "candidate_val_dir_acc": 0.4088,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 2,
+          "proposal": "Memory R2: damp risk scale (0.65x) on weakest evolution sectors=['科技', '消费', '医药', '新能源'].",
+          "status": "accepted",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": 0.16402,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": 1.6092,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.1113,
+          "candidate_val_dir_acc": 0.4853,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 3,
+          "proposal": "Memory R3: further cap weakest sector (医药) to 0.40x.",
+          "status": "rolled_back",
+          "parent_val_obj": 0.16402,
+          "candidate_val_obj": 0.15535,
+          "parent_val_sharpe": 1.6092,
+          "candidate_val_sharpe": 1.5009,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.1113,
+          "candidate_val_dir_acc": 0.4853,
+          "candidate_val_leakage": 0
+        }
+      ],
+      "validation": {
+        "run_id": "memory_only-val-final",
+        "model_version": "memory_only:final",
+        "rsi_round": 3,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4853,
+        "ic_pearson": 0.0816,
+        "rank_ic_spearman": 0.1113,
+        "annualized_sharpe": 1.6092,
+        "max_drawdown": 0.0147,
+        "total_net_return": 0.0345,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.17
+      },
+      "held_out": {
+        "run_id": "memory_only-heldout",
+        "model_version": "memory_only:frozen",
+        "rsi_round": 3,
+        "window_mode": "held_out",
+        "num_decisions": 320,
+        "direction_accuracy": 0.4062,
+        "ic_pearson": 0.0229,
+        "rank_ic_spearman": 0.0144,
+        "annualized_sharpe": -0.4666,
+        "max_drawdown": 0.0213,
+        "total_net_return": -0.0065,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.24
+      },
+      "validation_curve": [
+        {
+          "date": "2026-04-01",
+          "period_net_return": 0.00361,
+          "equity": 1.00361,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "period_net_return": 0.00151,
+          "equity": 1.00512,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-16",
+          "period_net_return": 0.00228,
+          "equity": 1.00742,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-23",
+          "period_net_return": -0.0,
+          "equity": 1.00742,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-30",
+          "period_net_return": 0.00326,
+          "equity": 1.0107,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "period_net_return": -0.00062,
+          "equity": 1.01008,
+          "drawdown": 0.00062
+        },
+        {
+          "date": "2026-05-19",
+          "period_net_return": -0.0004,
+          "equity": 1.00967,
+          "drawdown": 0.00102
+        },
+        {
+          "date": "2026-05-26",
+          "period_net_return": -0.01154,
+          "equity": 0.99802,
+          "drawdown": 0.01254
+        },
+        {
+          "date": "2026-06-02",
+          "period_net_return": 0.00817,
+          "equity": 1.00618,
+          "drawdown": 0.00448
+        },
+        {
+          "date": "2026-06-09",
+          "period_net_return": -0.00906,
+          "equity": 0.99706,
+          "drawdown": 0.0135
+        },
+        {
+          "date": "2026-06-16",
+          "period_net_return": 0.0022,
+          "equity": 0.99926,
+          "drawdown": 0.01132
+        },
+        {
+          "date": "2026-06-24",
+          "period_net_return": 0.02223,
+          "equity": 1.02147,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-01",
+          "period_net_return": -0.0147,
+          "equity": 1.00646,
+          "drawdown": 0.0147
+        },
+        {
+          "date": "2026-07-08",
+          "period_net_return": 0.01126,
+          "equity": 1.01778,
+          "drawdown": 0.00361
+        },
+        {
+          "date": "2026-07-15",
+          "period_net_return": -0.00034,
+          "equity": 1.01744,
+          "drawdown": 0.00395
+        },
+        {
+          "date": "2026-07-22",
+          "period_net_return": 0.00264,
+          "equity": 1.02012,
+          "drawdown": 0.00132
+        },
+        {
+          "date": "2026-07-29",
+          "period_net_return": 0.01412,
+          "equity": 1.03452,
+          "drawdown": 0.0
+        }
+      ],
+      "held_out_curve": [
+        {
+          "date": "2026-08-03",
+          "period_net_return": -0.01216,
+          "equity": 0.98784,
+          "drawdown": 0.01216
+        },
+        {
+          "date": "2026-08-10",
+          "period_net_return": 0.00079,
+          "equity": 0.98861,
+          "drawdown": 0.01139
+        },
+        {
+          "date": "2026-08-17",
+          "period_net_return": 0.00061,
+          "equity": 0.98922,
+          "drawdown": 0.01078
+        },
+        {
+          "date": "2026-08-24",
+          "period_net_return": 0.00399,
+          "equity": 0.99317,
+          "drawdown": 0.00683
+        },
+        {
+          "date": "2026-08-31",
+          "period_net_return": 0.00685,
+          "equity": 0.99998,
+          "drawdown": 2e-05
+        },
+        {
+          "date": "2026-09-07",
+          "period_net_return": 0.00583,
+          "equity": 1.00581,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-14",
+          "period_net_return": -0.00353,
+          "equity": 1.00226,
+          "drawdown": 0.00353
+        },
+        {
+          "date": "2026-09-21",
+          "period_net_return": -0.00318,
+          "equity": 0.99906,
+          "drawdown": 0.0067
+        },
+        {
+          "date": "2026-09-29",
+          "period_net_return": -0.00113,
+          "equity": 0.99794,
+          "drawdown": 0.00782
+        },
+        {
+          "date": "2026-10-13",
+          "period_net_return": 0.00398,
+          "equity": 1.00191,
+          "drawdown": 0.00388
+        },
+        {
+          "date": "2026-10-20",
+          "period_net_return": 0.00196,
+          "equity": 1.00387,
+          "drawdown": 0.00193
+        },
+        {
+          "date": "2026-10-27",
+          "period_net_return": -0.00467,
+          "equity": 0.99918,
+          "drawdown": 0.00659
+        },
+        {
+          "date": "2026-11-03",
+          "period_net_return": -0.00169,
+          "equity": 0.99749,
+          "drawdown": 0.00827
+        },
+        {
+          "date": "2026-11-10",
+          "period_net_return": -0.01313,
+          "equity": 0.98439,
+          "drawdown": 0.02129
+        },
+        {
+          "date": "2026-11-17",
+          "period_net_return": 0.00371,
+          "equity": 0.98804,
+          "drawdown": 0.01766
+        },
+        {
+          "date": "2026-11-24",
+          "period_net_return": 0.00554,
+          "equity": 0.99351,
+          "drawdown": 0.01222
+        }
+      ],
+      "held_out_sector_accuracy": {
+        "科技": 0.25,
+        "消费": 0.4125,
+        "医药": 0.35,
+        "新能源": 0.375
+      },
+      "held_out_top_failures": [
+        {
+          "date": "2026-10-20",
+          "ticker": "603501",
+          "sector": "科技",
+          "predicted": "down",
+          "confidence": 0.4052,
+          "realized_5d_return": 0.1676,
+          "weighted_impact": -0.00662,
+          "reason_excerpt": "[科技/603501 @ 2026-10-20T01:00:00Z] 5d_mom=-0.0589 (sign=+1), rev20=+0.0721, fund_composite=-0.1298 (rev_yoy=+0.49%, np_yoy=-39.85%, roe=+3.73%), notice=+0.0150,"
+        },
+        {
+          "date": "2026-08-03",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.6866,
+          "realized_5d_return": 0.1112,
+          "weighted_impact": -0.00484,
+          "reason_excerpt": "[新能源/300274 @ 2026-08-03T01:00:00Z] 5d_mom=-0.0891 (sign=+1), rev20=+0.0778, fund_composite=-0.2130 (rev_yoy=-18.26%, np_yoy=-40.12%, roe=+4.81%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "603259",
+          "sector": "医药",
+          "predicted": "up",
+          "confidence": 0.7822,
+          "realized_5d_return": -0.0802,
+          "weighted_impact": -0.00398,
+          "reason_excerpt": "[医药/603259 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0840 (sign=+1), rev20=-0.0269, fund_composite=+0.4308 (rev_yoy=+38.59%, np_yoy=+60.64%, roe=+22.42%), notice=+0.000"
+        },
+        {
+          "date": "2026-10-13",
+          "ticker": "300750",
+          "sector": "新能源",
+          "predicted": "up",
+          "confidence": 0.3835,
+          "realized_5d_return": -0.1037,
+          "weighted_impact": -0.00388,
+          "reason_excerpt": "[新能源/300750 @ 2026-10-13T01:00:00Z] 5d_mom=+0.0219 (sign=+1), rev20=+0.0380, fund_composite=+0.4177 (rev_yoy=+54.80%, np_yoy=+41.98%, roe=+12.08%), notice=+0.00"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "688981",
+          "sector": "科技",
+          "predicted": "up",
+          "confidence": 0.817,
+          "realized_5d_return": -0.0377,
+          "weighted_impact": -0.003,
+          "reason_excerpt": "[科技/688981 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0902 (sign=+1), rev20=-0.0542, fund_composite=+0.4230 (rev_yoy=+19.44%, np_yoy=+94.20%, roe=+2.90%), notice=+0.0000"
+        }
+      ],
+      "evolution_attribution_summary": {
+        "total_decisions": 560,
+        "wrong_direction_count": 191,
+        "sector_accuracy": {
+          "科技": 0.3406,
+          "消费": 0.3214,
+          "医药": 0.3,
+          "新能源": 0.3333
+        },
+        "sector_mom_corr": {
+          "科技": -0.000416,
+          "消费": -0.000121,
+          "医药": -0.000126,
+          "新能源": 0.000103
+        },
+        "sector_high_vol_loss_rate": {
+          "科技": 0.4565,
+          "消费": 0.2643,
+          "医药": 0.3143,
+          "新能源": 0.3406
+        },
+        "top_failure_cases": [
+          {
+            "date": "2025-12-02",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.117,
+            "weighted_impact": -0.01083,
+            "reason_excerpt": "[科技/000063 @ 2025-12-02T01:00:00Z] 5d_mom=+0.2001 (sign=+1), rev20=-0.1371, fund_composite=-0.0477 (rev_yoy=+11.63%, np_yoy=-32.69%, roe=+7.20%), notice=+0.0000"
+          },
+          {
+            "date": "2025-10-14",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1026,
+            "weighted_impact": -0.0095,
+            "reason_excerpt": "[科技/000063 @ 2025-10-14T01:00:00Z] 5d_mom=+0.2088 (sign=+1), rev20=-0.1944, fund_composite=+0.0378 (rev_yoy=+14.51%, np_yoy=-11.77%, roe=+6.85%), notice=+0.0000"
+          },
+          {
+            "date": "2025-09-29",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1355,
+            "weighted_impact": -0.00816,
+            "reason_excerpt": "[新能源/300274 @ 2025-09-29T01:00:00Z] 5d_mom=+0.1504 (sign=+1), rev20=-0.1777, fund_composite=+0.4158 (rev_yoy=+40.34%, np_yoy=+55.97%, roe=+19.18%), notice=+0.00"
+          },
+          {
+            "date": "2026-03-27",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.271,
+            "realized_5d_return": -0.2353,
+            "weighted_impact": -0.00621,
+            "reason_excerpt": "[新能源/300274 @ 2026-03-27T01:00:00Z] 5d_mom=+0.0055 (sign=+1), rev20=-0.0269, fund_composite=+0.4021 (rev_yoy=+32.95%, np_yoy=+56.34%, roe=+28.31%), notice=+0.00"
+          },
+          {
+            "date": "2026-01-15",
+            "ticker": "002230",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.058,
+            "weighted_impact": -0.00537,
+            "reason_excerpt": "[科技/002230 @ 2026-01-15T01:00:00Z] 5d_mom=+0.1818 (sign=+1), rev20=-0.2042, fund_composite=+0.3462 (rev_yoy=+14.41%, np_yoy=+80.60%, roe=-0.38%), notice=+0.0000"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "603259",
+            "sector": "医药",
+            "predicted": "up",
+            "confidence": 0.7509,
+            "realized_5d_return": -0.0991,
+            "weighted_impact": -0.00472,
+            "reason_excerpt": "[医药/603259 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0801 (sign=+1), rev20=-0.0312, fund_composite=+0.4192 (rev_yoy=+18.61%, np_yoy=+84.84%, roe=+19.26%), notice=+0.000"
+          },
+          {
+            "date": "2026-03-27",
+            "ticker": "600276",
+            "sector": "医药",
+            "predicted": "down",
+            "confidence": 0.3996,
+            "realized_5d_return": 0.1188,
+            "weighted_impact": -0.00463,
+            "reason_excerpt": "[医药/600276 @ 2026-03-27T01:00:00Z] 5d_mom=-0.0786 (sign=+1), rev20=+0.0587, fund_composite=+0.1630 (rev_yoy=+13.02%, np_yoy=+21.69%, roe=+14.26%), notice=+0.000"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "688981",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.7547,
+            "realized_5d_return": -0.0962,
+            "weighted_impact": -0.0046,
+            "reason_excerpt": "[科技/688981 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0968 (sign=+1), rev20=-0.0276, fund_composite=+0.2464 (rev_yoy=+23.14%, np_yoy=+39.80%, roe=+1.50%), notice=+0.0000"
+          }
+        ]
+      }
+    },
+    "skill_only": {
+      "final_skill": {
+        "version_id": "skill_only-skill-r2",
+        "momentum_lookback": 5,
+        "mean_reversion_lookback": 20,
+        "momentum_weight": 0.35,
+        "reversion_weight": 0.0,
+        "fundamental_weight": 0.45,
+        "notice_weight": 0.2,
+        "vol_cap_threshold": 0.026,
+        "min_signal_threshold": 0.008,
+        "max_single_weight": 0.15
+      },
+      "final_memory": {
+        "version_id": "skill_only-mem-r2",
+        "sector_momentum_sign": {},
+        "sector_risk_scale": {},
+        "lessons": []
+      },
+      "rsi_rounds": [
+        {
+          "round": 1,
+          "proposal": "Skill R1: rebalance toward fundamentals (0.40) + 20d mean-reversion (0.30).",
+          "status": "rolled_back",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": 0.0091,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": 0.2166,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.0395,
+          "candidate_val_dir_acc": 0.4118,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 2,
+          "proposal": "Skill R2: boost verified fundamental weight (0.45) & tighten vol cap (0.026).",
+          "status": "accepted",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": 0.21081,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": 2.2778,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.1111,
+          "candidate_val_dir_acc": 0.4588,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 3,
+          "proposal": "Skill R3: lengthen momentum lookback to 10d & raise entry threshold to 0.011.",
+          "status": "rolled_back",
+          "parent_val_obj": 0.21081,
+          "candidate_val_obj": 0.1517,
+          "parent_val_sharpe": 2.2778,
+          "candidate_val_sharpe": 1.7607,
+          "parent_val_rank_ic": 0.1111,
+          "candidate_val_rank_ic": 0.0814,
+          "candidate_val_dir_acc": 0.4294,
+          "candidate_val_leakage": 0
+        }
+      ],
+      "validation": {
+        "run_id": "skill_only-val-final",
+        "model_version": "skill_only:final",
+        "rsi_round": 3,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4588,
+        "ic_pearson": 0.0912,
+        "rank_ic_spearman": 0.1111,
+        "annualized_sharpe": 2.2778,
+        "max_drawdown": 0.0147,
+        "total_net_return": 0.0565,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.13
+      },
+      "held_out": {
+        "run_id": "skill_only-heldout",
+        "model_version": "skill_only:frozen",
+        "rsi_round": 3,
+        "window_mode": "held_out",
+        "num_decisions": 320,
+        "direction_accuracy": 0.4031,
+        "ic_pearson": 0.0253,
+        "rank_ic_spearman": 0.0141,
+        "annualized_sharpe": -0.6025,
+        "max_drawdown": 0.0263,
+        "total_net_return": -0.0108,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.13
+      },
+      "validation_curve": [
+        {
+          "date": "2026-04-01",
+          "period_net_return": 0.00446,
+          "equity": 1.00446,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "period_net_return": 0.00027,
+          "equity": 1.00473,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-16",
+          "period_net_return": 0.00166,
+          "equity": 1.0064,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-23",
+          "period_net_return": 0.00432,
+          "equity": 1.01075,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-30",
+          "period_net_return": 0.00502,
+          "equity": 1.01583,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "period_net_return": -0.0001,
+          "equity": 1.01572,
+          "drawdown": 0.0001
+        },
+        {
+          "date": "2026-05-19",
+          "period_net_return": 0.0014,
+          "equity": 1.01715,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-26",
+          "period_net_return": -0.01441,
+          "equity": 1.00249,
+          "drawdown": 0.01441
+        },
+        {
+          "date": "2026-06-02",
+          "period_net_return": 0.0097,
+          "equity": 1.01221,
+          "drawdown": 0.00485
+        },
+        {
+          "date": "2026-06-09",
+          "period_net_return": -0.00994,
+          "equity": 1.00215,
+          "drawdown": 0.01474
+        },
+        {
+          "date": "2026-06-16",
+          "period_net_return": 0.00733,
+          "equity": 1.0095,
+          "drawdown": 0.00752
+        },
+        {
+          "date": "2026-06-24",
+          "period_net_return": 0.02657,
+          "equity": 1.03632,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-01",
+          "period_net_return": -0.0125,
+          "equity": 1.02337,
+          "drawdown": 0.0125
+        },
+        {
+          "date": "2026-07-08",
+          "period_net_return": 0.01665,
+          "equity": 1.04041,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-15",
+          "period_net_return": 0.00037,
+          "equity": 1.0408,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-22",
+          "period_net_return": 0.00098,
+          "equity": 1.04182,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-29",
+          "period_net_return": 0.01407,
+          "equity": 1.05648,
+          "drawdown": 0.0
+        }
+      ],
+      "held_out_curve": [
+        {
+          "date": "2026-08-03",
+          "period_net_return": -0.01739,
+          "equity": 0.98261,
+          "drawdown": 0.01739
+        },
+        {
+          "date": "2026-08-10",
+          "period_net_return": 0.00075,
+          "equity": 0.98335,
+          "drawdown": 0.01665
+        },
+        {
+          "date": "2026-08-17",
+          "period_net_return": -0.00021,
+          "equity": 0.98315,
+          "drawdown": 0.01685
+        },
+        {
+          "date": "2026-08-24",
+          "period_net_return": 0.00289,
+          "equity": 0.98598,
+          "drawdown": 0.01402
+        },
+        {
+          "date": "2026-08-31",
+          "period_net_return": 0.00866,
+          "equity": 0.99453,
+          "drawdown": 0.00547
+        },
+        {
+          "date": "2026-09-07",
+          "period_net_return": 0.00589,
+          "equity": 1.00038,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-14",
+          "period_net_return": -0.00385,
+          "equity": 0.99653,
+          "drawdown": 0.00385
+        },
+        {
+          "date": "2026-09-21",
+          "period_net_return": -0.00504,
+          "equity": 0.99151,
+          "drawdown": 0.00887
+        },
+        {
+          "date": "2026-09-29",
+          "period_net_return": 0.00028,
+          "equity": 0.99178,
+          "drawdown": 0.00859
+        },
+        {
+          "date": "2026-10-13",
+          "period_net_return": 0.0023,
+          "equity": 0.99406,
+          "drawdown": 0.00631
+        },
+        {
+          "date": "2026-10-20",
+          "period_net_return": 0.00182,
+          "equity": 0.99587,
+          "drawdown": 0.00451
+        },
+        {
+          "date": "2026-10-27",
+          "period_net_return": -0.00741,
+          "equity": 0.9885,
+          "drawdown": 0.01188
+        },
+        {
+          "date": "2026-11-03",
+          "period_net_return": 0.00087,
+          "equity": 0.98936,
+          "drawdown": 0.01102
+        },
+        {
+          "date": "2026-11-10",
+          "period_net_return": -0.01549,
+          "equity": 0.97403,
+          "drawdown": 0.02634
+        },
+        {
+          "date": "2026-11-17",
+          "period_net_return": 0.00614,
+          "equity": 0.98001,
+          "drawdown": 0.02036
+        },
+        {
+          "date": "2026-11-24",
+          "period_net_return": 0.00936,
+          "equity": 0.98919,
+          "drawdown": 0.01119
+        }
+      ],
+      "held_out_sector_accuracy": {
+        "科技": 0.3,
+        "消费": 0.4125,
+        "医药": 0.325,
+        "新能源": 0.3
+      },
+      "held_out_top_failures": [
+        {
+          "date": "2026-10-20",
+          "ticker": "603501",
+          "sector": "科技",
+          "predicted": "down",
+          "confidence": 0.3446,
+          "realized_5d_return": 0.1676,
+          "weighted_impact": -0.00866,
+          "reason_excerpt": "[科技/603501 @ 2026-10-20T01:00:00Z] 5d_mom=-0.0589 (sign=+1), rev20=+0.0721, fund_composite=-0.1298 (rev_yoy=+0.49%, np_yoy=-39.85%, roe=+3.73%), notice=+0.0150,"
+        },
+        {
+          "date": "2026-10-13",
+          "ticker": "300750",
+          "sector": "新能源",
+          "predicted": "up",
+          "confidence": 0.423,
+          "realized_5d_return": -0.1037,
+          "weighted_impact": -0.00658,
+          "reason_excerpt": "[新能源/300750 @ 2026-10-13T01:00:00Z] 5d_mom=+0.0219 (sign=+1), rev20=+0.0380, fund_composite=+0.4177 (rev_yoy=+54.80%, np_yoy=+41.98%, roe=+12.08%), notice=+0.00"
+        },
+        {
+          "date": "2026-08-03",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.5976,
+          "realized_5d_return": 0.1112,
+          "weighted_impact": -0.00648,
+          "reason_excerpt": "[新能源/300274 @ 2026-08-03T01:00:00Z] 5d_mom=-0.0891 (sign=+1), rev20=+0.0778, fund_composite=-0.2130 (rev_yoy=-18.26%, np_yoy=-40.12%, roe=+4.81%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "603259",
+          "sector": "医药",
+          "predicted": "up",
+          "confidence": 0.737,
+          "realized_5d_return": -0.0802,
+          "weighted_impact": -0.00577,
+          "reason_excerpt": "[医药/603259 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0840 (sign=+1), rev20=-0.0269, fund_composite=+0.4308 (rev_yoy=+38.59%, np_yoy=+60.64%, roe=+22.42%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-24",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.4638,
+          "realized_5d_return": 0.0875,
+          "weighted_impact": -0.00396,
+          "reason_excerpt": "[新能源/300274 @ 2026-11-24T01:00:00Z] 5d_mom=-0.0736 (sign=+1), rev20=+0.0596, fund_composite=-0.2475 (rev_yoy=-26.41%, np_yoy=-44.46%, roe=+13.50%), notice=+0.03"
+        }
+      ],
+      "evolution_attribution_summary": {
+        "total_decisions": 560,
+        "wrong_direction_count": 178,
+        "sector_accuracy": {
+          "科技": 0.3261,
+          "消费": 0.2857,
+          "医药": 0.2714,
+          "新能源": 0.3043
+        },
+        "sector_mom_corr": {
+          "科技": -0.000416,
+          "消费": -0.000121,
+          "医药": -0.000126,
+          "新能源": 0.000103
+        },
+        "sector_high_vol_loss_rate": {
+          "科技": 0.3986,
+          "消费": 0.2286,
+          "医药": 0.3286,
+          "新能源": 0.3261
+        },
+        "top_failure_cases": [
+          {
+            "date": "2025-09-29",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1355,
+            "weighted_impact": -0.01255,
+            "reason_excerpt": "[新能源/300274 @ 2025-09-29T01:00:00Z] 5d_mom=+0.1504 (sign=+1), rev20=-0.1777, fund_composite=+0.4158 (rev_yoy=+40.34%, np_yoy=+55.97%, roe=+19.18%), notice=+0.00"
+          },
+          {
+            "date": "2025-12-02",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.9442,
+            "realized_5d_return": -0.117,
+            "weighted_impact": -0.01077,
+            "reason_excerpt": "[科技/000063 @ 2025-12-02T01:00:00Z] 5d_mom=+0.2001 (sign=+1), rev20=-0.1371, fund_composite=-0.0477 (rev_yoy=+11.63%, np_yoy=-32.69%, roe=+7.20%), notice=+0.0000"
+          },
+          {
+            "date": "2025-10-14",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1026,
+            "weighted_impact": -0.0095,
+            "reason_excerpt": "[科技/000063 @ 2025-10-14T01:00:00Z] 5d_mom=+0.2088 (sign=+1), rev20=-0.1944, fund_composite=+0.0378 (rev_yoy=+14.51%, np_yoy=-11.77%, roe=+6.85%), notice=+0.0000"
+          },
+          {
+            "date": "2026-03-27",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.3309,
+            "realized_5d_return": -0.2353,
+            "weighted_impact": -0.0076,
+            "reason_excerpt": "[新能源/300274 @ 2026-03-27T01:00:00Z] 5d_mom=+0.0055 (sign=+1), rev20=-0.0269, fund_composite=+0.4021 (rev_yoy=+32.95%, np_yoy=+56.34%, roe=+28.31%), notice=+0.00"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "603259",
+            "sector": "医药",
+            "predicted": "up",
+            "confidence": 0.7092,
+            "realized_5d_return": -0.0991,
+            "weighted_impact": -0.00685,
+            "reason_excerpt": "[医药/603259 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0801 (sign=+1), rev20=-0.0312, fund_composite=+0.4192 (rev_yoy=+18.61%, np_yoy=+84.84%, roe=+19.26%), notice=+0.000"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "688981",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.6606,
+            "realized_5d_return": -0.0962,
+            "weighted_impact": -0.00619,
+            "reason_excerpt": "[科技/688981 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0968 (sign=+1), rev20=-0.0276, fund_composite=+0.2464 (rev_yoy=+23.14%, np_yoy=+39.80%, roe=+1.50%), notice=+0.0000"
+          },
+          {
+            "date": "2025-09-29",
+            "ticker": "603501",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.4868,
+            "realized_5d_return": -0.0818,
+            "weighted_impact": -0.00597,
+            "reason_excerpt": "[科技/603501 @ 2025-09-29T01:00:00Z] 5d_mom=+0.0601 (sign=+1), rev20=-0.0796, fund_composite=+0.2546 (rev_yoy=+15.42%, np_yoy=+48.34%, roe=+8.01%), notice=+0.0000"
+          },
+          {
+            "date": "2025-09-01",
+            "ticker": "603501",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.4225,
+            "realized_5d_return": -0.0931,
+            "weighted_impact": -0.0059,
+            "reason_excerpt": "[科技/603501 @ 2025-09-01T01:00:00Z] 5d_mom=+0.0469 (sign=+1), rev20=-0.1157, fund_composite=+0.2546 (rev_yoy=+15.42%, np_yoy=+48.34%, roe=+8.01%), notice=+0.0000"
+          }
+        ]
+      }
+    },
+    "full_rsi_3rounds": {
+      "final_skill": {
+        "version_id": "full_rsi_3rounds-skill-r2",
+        "momentum_lookback": 5,
+        "mean_reversion_lookback": 20,
+        "momentum_weight": 0.35,
+        "reversion_weight": 0.0,
+        "fundamental_weight": 0.45,
+        "notice_weight": 0.2,
+        "vol_cap_threshold": 0.026,
+        "min_signal_threshold": 0.008,
+        "max_single_weight": 0.15
+      },
+      "final_memory": {
+        "version_id": "full_rsi_3rounds-mem-r2",
+        "sector_momentum_sign": {},
+        "sector_risk_scale": {
+          "科技": 0.65,
+          "消费": 0.65,
+          "医药": 0.65,
+          "新能源": 0.65
+        },
+        "lessons": [
+          "R2 sector risk scaling: damped=['科技', '消费', '医药', '新能源']"
+        ]
+      },
+      "rsi_rounds": [
+        {
+          "round": 1,
+          "proposal": "Memory R1: set sector polarity (mean-reverting=['科技', '消费', '医药']). Skill R1: rebalance toward fundamentals (0.40) + 20d mean-reversion (0.30).",
+          "status": "rolled_back",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": -0.06869,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": -0.3391,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": -0.0326,
+          "candidate_val_dir_acc": 0.3794,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 2,
+          "proposal": "Memory R2: damp risk scale (0.65x) on weakest evolution sectors=['科技', '消费', '医药', '新能源']. Skill R2: boost verified fundamental weight (0.45) & tighten vol cap (0.026).",
+          "status": "accepted",
+          "parent_val_obj": 0.16393,
+          "candidate_val_obj": 0.21095,
+          "parent_val_sharpe": 1.6081,
+          "candidate_val_sharpe": 2.2795,
+          "parent_val_rank_ic": 0.1113,
+          "candidate_val_rank_ic": 0.1111,
+          "candidate_val_dir_acc": 0.4588,
+          "candidate_val_leakage": 0
+        },
+        {
+          "round": 3,
+          "proposal": "Memory R3: further cap weakest sector (医药) to 0.40x. Skill R3: lengthen momentum lookback to 10d & raise entry threshold to 0.011.",
+          "status": "rolled_back",
+          "parent_val_obj": 0.21095,
+          "candidate_val_obj": 0.15273,
+          "parent_val_sharpe": 2.2795,
+          "candidate_val_sharpe": 1.7736,
+          "parent_val_rank_ic": 0.1111,
+          "candidate_val_rank_ic": 0.0814,
+          "candidate_val_dir_acc": 0.4294,
+          "candidate_val_leakage": 0
+        }
+      ],
+      "validation": {
+        "run_id": "full_rsi_3rounds-val-final",
+        "model_version": "full_rsi_3rounds:final",
+        "rsi_round": 3,
+        "window_mode": "validation",
+        "num_decisions": 340,
+        "direction_accuracy": 0.4588,
+        "ic_pearson": 0.0912,
+        "rank_ic_spearman": 0.1111,
+        "annualized_sharpe": 2.2795,
+        "max_drawdown": 0.0096,
+        "total_net_return": 0.0366,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.16
+      },
+      "held_out": {
+        "run_id": "full_rsi_3rounds-heldout",
+        "model_version": "full_rsi_3rounds:frozen",
+        "rsi_round": 3,
+        "window_mode": "held_out",
+        "num_decisions": 320,
+        "direction_accuracy": 0.4031,
+        "ic_pearson": 0.0253,
+        "rank_ic_spearman": 0.0141,
+        "annualized_sharpe": -0.6018,
+        "max_drawdown": 0.0171,
+        "total_net_return": -0.0069,
+        "avg_process_score": 1.0,
+        "evidence_pass_rate": 1.0,
+        "leakage_violations": 0,
+        "total_tokens": 0,
+        "avg_latency_ms": 1.2
+      },
+      "validation_curve": [
+        {
+          "date": "2026-04-01",
+          "period_net_return": 0.0029,
+          "equity": 1.0029,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "period_net_return": 0.00018,
+          "equity": 1.00308,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-16",
+          "period_net_return": 0.00108,
+          "equity": 1.00416,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-23",
+          "period_net_return": 0.00281,
+          "equity": 1.00698,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-04-30",
+          "period_net_return": 0.00327,
+          "equity": 1.01027,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "period_net_return": -7e-05,
+          "equity": 1.0102,
+          "drawdown": 7e-05
+        },
+        {
+          "date": "2026-05-19",
+          "period_net_return": 0.00092,
+          "equity": 1.01113,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-05-26",
+          "period_net_return": -0.00937,
+          "equity": 1.00165,
+          "drawdown": 0.00937
+        },
+        {
+          "date": "2026-06-02",
+          "period_net_return": 0.00631,
+          "equity": 1.00798,
+          "drawdown": 0.00312
+        },
+        {
+          "date": "2026-06-09",
+          "period_net_return": -0.00647,
+          "equity": 1.00146,
+          "drawdown": 0.00957
+        },
+        {
+          "date": "2026-06-16",
+          "period_net_return": 0.00477,
+          "equity": 1.00624,
+          "drawdown": 0.00484
+        },
+        {
+          "date": "2026-06-24",
+          "period_net_return": 0.01727,
+          "equity": 1.02362,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-01",
+          "period_net_return": -0.00813,
+          "equity": 1.0153,
+          "drawdown": 0.00813
+        },
+        {
+          "date": "2026-07-08",
+          "period_net_return": 0.01083,
+          "equity": 1.02629,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-15",
+          "period_net_return": 0.00026,
+          "equity": 1.02656,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-22",
+          "period_net_return": 0.00064,
+          "equity": 1.02721,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-07-29",
+          "period_net_return": 0.00915,
+          "equity": 1.03661,
+          "drawdown": 0.0
+        }
+      ],
+      "held_out_curve": [
+        {
+          "date": "2026-08-03",
+          "period_net_return": -0.0113,
+          "equity": 0.9887,
+          "drawdown": 0.0113
+        },
+        {
+          "date": "2026-08-10",
+          "period_net_return": 0.00049,
+          "equity": 0.98918,
+          "drawdown": 0.01082
+        },
+        {
+          "date": "2026-08-17",
+          "period_net_return": -0.00013,
+          "equity": 0.98905,
+          "drawdown": 0.01095
+        },
+        {
+          "date": "2026-08-24",
+          "period_net_return": 0.00187,
+          "equity": 0.9909,
+          "drawdown": 0.0091
+        },
+        {
+          "date": "2026-08-31",
+          "period_net_return": 0.00563,
+          "equity": 0.99648,
+          "drawdown": 0.00352
+        },
+        {
+          "date": "2026-09-07",
+          "period_net_return": 0.00383,
+          "equity": 1.00029,
+          "drawdown": 0.0
+        },
+        {
+          "date": "2026-09-14",
+          "period_net_return": -0.0025,
+          "equity": 0.99779,
+          "drawdown": 0.0025
+        },
+        {
+          "date": "2026-09-21",
+          "period_net_return": -0.00328,
+          "equity": 0.99452,
+          "drawdown": 0.00577
+        },
+        {
+          "date": "2026-09-29",
+          "period_net_return": 0.00018,
+          "equity": 0.9947,
+          "drawdown": 0.00559
+        },
+        {
+          "date": "2026-10-13",
+          "period_net_return": 0.0015,
+          "equity": 0.9962,
+          "drawdown": 0.00409
+        },
+        {
+          "date": "2026-10-20",
+          "period_net_return": 0.00118,
+          "equity": 0.99737,
+          "drawdown": 0.00292
+        },
+        {
+          "date": "2026-10-27",
+          "period_net_return": -0.00481,
+          "equity": 0.99258,
+          "drawdown": 0.00771
+        },
+        {
+          "date": "2026-11-03",
+          "period_net_return": 0.00057,
+          "equity": 0.99314,
+          "drawdown": 0.00715
+        },
+        {
+          "date": "2026-11-10",
+          "period_net_return": -0.01007,
+          "equity": 0.98315,
+          "drawdown": 0.01714
+        },
+        {
+          "date": "2026-11-17",
+          "period_net_return": 0.00399,
+          "equity": 0.98707,
+          "drawdown": 0.01322
+        },
+        {
+          "date": "2026-11-24",
+          "period_net_return": 0.00608,
+          "equity": 0.99307,
+          "drawdown": 0.00722
+        }
+      ],
+      "held_out_sector_accuracy": {
+        "科技": 0.3,
+        "消费": 0.4125,
+        "医药": 0.325,
+        "新能源": 0.3
+      },
+      "held_out_top_failures": [
+        {
+          "date": "2026-10-20",
+          "ticker": "603501",
+          "sector": "科技",
+          "predicted": "down",
+          "confidence": 0.3446,
+          "realized_5d_return": 0.1676,
+          "weighted_impact": -0.00563,
+          "reason_excerpt": "[科技/603501 @ 2026-10-20T01:00:00Z] 5d_mom=-0.0589 (sign=+1), rev20=+0.0721, fund_composite=-0.1298 (rev_yoy=+0.49%, np_yoy=-39.85%, roe=+3.73%), notice=+0.0150,"
+        },
+        {
+          "date": "2026-10-13",
+          "ticker": "300750",
+          "sector": "新能源",
+          "predicted": "up",
+          "confidence": 0.423,
+          "realized_5d_return": -0.1037,
+          "weighted_impact": -0.00427,
+          "reason_excerpt": "[新能源/300750 @ 2026-10-13T01:00:00Z] 5d_mom=+0.0219 (sign=+1), rev20=+0.0380, fund_composite=+0.4177 (rev_yoy=+54.80%, np_yoy=+41.98%, roe=+12.08%), notice=+0.00"
+        },
+        {
+          "date": "2026-08-03",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.5976,
+          "realized_5d_return": 0.1112,
+          "weighted_impact": -0.00421,
+          "reason_excerpt": "[新能源/300274 @ 2026-08-03T01:00:00Z] 5d_mom=-0.0891 (sign=+1), rev20=+0.0778, fund_composite=-0.2130 (rev_yoy=-18.26%, np_yoy=-40.12%, roe=+4.81%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-10",
+          "ticker": "603259",
+          "sector": "医药",
+          "predicted": "up",
+          "confidence": 0.737,
+          "realized_5d_return": -0.0802,
+          "weighted_impact": -0.00374,
+          "reason_excerpt": "[医药/603259 @ 2026-11-10T01:00:00Z] 5d_mom=+0.0840 (sign=+1), rev20=-0.0269, fund_composite=+0.4308 (rev_yoy=+38.59%, np_yoy=+60.64%, roe=+22.42%), notice=+0.000"
+        },
+        {
+          "date": "2026-11-24",
+          "ticker": "300274",
+          "sector": "新能源",
+          "predicted": "down",
+          "confidence": 0.4638,
+          "realized_5d_return": 0.0875,
+          "weighted_impact": -0.00257,
+          "reason_excerpt": "[新能源/300274 @ 2026-11-24T01:00:00Z] 5d_mom=-0.0736 (sign=+1), rev20=+0.0596, fund_composite=-0.2475 (rev_yoy=-26.41%, np_yoy=-44.46%, roe=+13.50%), notice=+0.03"
+        }
+      ],
+      "evolution_attribution_summary": {
+        "total_decisions": 560,
+        "wrong_direction_count": 178,
+        "sector_accuracy": {
+          "科技": 0.3261,
+          "消费": 0.2857,
+          "医药": 0.2714,
+          "新能源": 0.3043
+        },
+        "sector_mom_corr": {
+          "科技": -0.000416,
+          "消费": -0.000121,
+          "医药": -0.000126,
+          "新能源": 0.000103
+        },
+        "sector_high_vol_loss_rate": {
+          "科技": 0.3986,
+          "消费": 0.2286,
+          "医药": 0.3286,
+          "新能源": 0.3261
+        },
+        "top_failure_cases": [
+          {
+            "date": "2025-09-29",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1355,
+            "weighted_impact": -0.00816,
+            "reason_excerpt": "[新能源/300274 @ 2025-09-29T01:00:00Z] 5d_mom=+0.1504 (sign=+1), rev20=-0.1777, fund_composite=+0.4158 (rev_yoy=+40.34%, np_yoy=+55.97%, roe=+19.18%), notice=+0.00"
+          },
+          {
+            "date": "2025-12-02",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.9442,
+            "realized_5d_return": -0.117,
+            "weighted_impact": -0.007,
+            "reason_excerpt": "[科技/000063 @ 2025-12-02T01:00:00Z] 5d_mom=+0.2001 (sign=+1), rev20=-0.1371, fund_composite=-0.0477 (rev_yoy=+11.63%, np_yoy=-32.69%, roe=+7.20%), notice=+0.0000"
+          },
+          {
+            "date": "2025-10-14",
+            "ticker": "000063",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.95,
+            "realized_5d_return": -0.1026,
+            "weighted_impact": -0.00618,
+            "reason_excerpt": "[科技/000063 @ 2025-10-14T01:00:00Z] 5d_mom=+0.2088 (sign=+1), rev20=-0.1944, fund_composite=+0.0378 (rev_yoy=+14.51%, np_yoy=-11.77%, roe=+6.85%), notice=+0.0000"
+          },
+          {
+            "date": "2026-03-27",
+            "ticker": "300274",
+            "sector": "新能源",
+            "predicted": "up",
+            "confidence": 0.3309,
+            "realized_5d_return": -0.2353,
+            "weighted_impact": -0.00494,
+            "reason_excerpt": "[新能源/300274 @ 2026-03-27T01:00:00Z] 5d_mom=+0.0055 (sign=+1), rev20=-0.0269, fund_composite=+0.4021 (rev_yoy=+32.95%, np_yoy=+56.34%, roe=+28.31%), notice=+0.00"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "603259",
+            "sector": "医药",
+            "predicted": "up",
+            "confidence": 0.7092,
+            "realized_5d_return": -0.0991,
+            "weighted_impact": -0.00445,
+            "reason_excerpt": "[医药/603259 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0801 (sign=+1), rev20=-0.0312, fund_composite=+0.4192 (rev_yoy=+18.61%, np_yoy=+84.84%, roe=+19.26%), notice=+0.000"
+          },
+          {
+            "date": "2025-10-28",
+            "ticker": "688981",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.6606,
+            "realized_5d_return": -0.0962,
+            "weighted_impact": -0.00403,
+            "reason_excerpt": "[科技/688981 @ 2025-10-28T01:00:00Z] 5d_mom=+0.0968 (sign=+1), rev20=-0.0276, fund_composite=+0.2464 (rev_yoy=+23.14%, np_yoy=+39.80%, roe=+1.50%), notice=+0.0000"
+          },
+          {
+            "date": "2025-09-29",
+            "ticker": "603501",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.4868,
+            "realized_5d_return": -0.0818,
+            "weighted_impact": -0.00389,
+            "reason_excerpt": "[科技/603501 @ 2025-09-29T01:00:00Z] 5d_mom=+0.0601 (sign=+1), rev20=-0.0796, fund_composite=+0.2546 (rev_yoy=+15.42%, np_yoy=+48.34%, roe=+8.01%), notice=+0.0000"
+          },
+          {
+            "date": "2025-09-01",
+            "ticker": "603501",
+            "sector": "科技",
+            "predicted": "up",
+            "confidence": 0.4225,
+            "realized_5d_return": -0.0931,
+            "weighted_impact": -0.00384,
+            "reason_excerpt": "[科技/603501 @ 2025-09-01T01:00:00Z] 5d_mom=+0.0469 (sign=+1), rev20=-0.1157, fund_composite=+0.2546 (rev_yoy=+15.42%, np_yoy=+48.34%, roe=+8.01%), notice=+0.0000"
+          }
+        ]
+      }
+    }
+  }
+}
